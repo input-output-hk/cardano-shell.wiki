@@ -5,9 +5,9 @@
 
 ## sister projects
 
-[cardano-ledger](https://github.com/input-output-hk/cardano-ledger)
-[cardano-node](https://github.com/input-output-hk/cardano-node)
-[cardano-wallet](https://github.com/input-output-hk/cardano-wallet) wallet BE
-[Daedalus](https://github.com/input-output-hk/daedalus) wallet FE
-[iohk-monitoring-framework](https://github.com/input-output-hk/iohk-monitoring-framework)
-[ouroboros-network](https://github.com/input-output-hk/ouroboros-network)
+- [cardano-ledger](https://github.com/input-output-hk/cardano-ledger)
+- [cardano-node](https://github.com/input-output-hk/cardano-node)
+- [cardano-wallet](https://github.com/input-output-hk/cardano-wallet) wallet BE
+- [Daedalus](https://github.com/input-output-hk/daedalus) wallet FE
+- [iohk-monitoring-framework](https://github.com/input-output-hk/iohk-monitoring-framework)
+- [ouroboros-network](https://github.com/input-output-hk/ouroboros-network)
