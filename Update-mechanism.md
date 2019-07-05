@@ -120,9 +120,9 @@ For now, we can abstract over that and say that each platform has it’s own spe
 Let’s take a look at some of the key functions we will use:
 
 ```haskell
-uniqueKeys ∈ ∀k(k ∈ Ordered).(k 7→ v) → P k
+uniqueKeys ∈ ∀k(k ∈ Ordered).(k → v) → P k
 
-blockchainContents ∈ Blockchain → (Epoch 7→ [Slot])
+blockchainContents ∈ Blockchain → (Epoch → [Slot])
 
 blockchainEpochs ∈ Blockchain → P Epoch
 blockchainEpochs = uniqueKeys ◦ blockchainContents
