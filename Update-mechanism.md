@@ -111,6 +111,7 @@ known simply as Launcher is something we require so we can have control over the
 (Electron) Daedalus process and to be sure it shuts down correctly. 
 
 The installers are different on different platforms:
+
 • on Windows we download and use the installer directly
 • on Mac we use the pkg file, which we open using an external program
 • on Linux we use a custom script called the update-runner, which we build using
