@@ -15,13 +15,13 @@ when simplified, it does).
 Let’s start simple. Let’s take the blockchain and the version into consideration. First
 of all, we can consider what we have in production, since that is something we can base
 our assumptions on:
-• there are 101(which is the number of epochs at the time of writing this) epochs in
+* there are 101(which is the number of epochs at the time of writing this) epochs in
 the blockchain
-• there is 21600 slots in an epoch
-• each slot may contains a block
-• there could be 21600 blocks in an epoch, if all slots have a block
-• each block may contain a frontend version
-• when a hard fork occurs, the update system stops working and the client needs
+* there is 21600 slots in an epoch
+* each slot may contains a block
+* there could be 21600 blocks in an epoch, if all slots have a block
+* each block may contain a frontend version
+* when a hard fork occurs, the update system stops working and the client needs
 to download the new frontend manually, in our current versions we have that
 covered since the protocol version 1 and 2 will contain the information about the
 update
@@ -112,10 +112,9 @@ known simply as Launcher is something we require so we can have control over the
 
 The installers are different on different platforms:
 
-• on Windows we download and use the installer directly
-• on Mac we use the pkg file, which we open using an external program
-• on Linux we use a custom script called the update-runner, which we build using
-Nix
+* on Windows we download and use the installer directly
+* on Mac we use the pkg file, which we open using an external program
+* on Linux we use a custom script called the update-runner, which we build using Nix
 
 For now, we can abstract over that and say that each platform has it’s own specifics.
 Let’s take a look at some of the key functions we will use:
