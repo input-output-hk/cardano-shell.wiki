@@ -1,3 +1,5 @@
+# Update mechanism
+
 Currently, the Daedalus and the Node (this is what I’m calling the node, thus the uppercase) communicate via JSON API once they have settled in on a port via which
 to communicate (see here). 
 
@@ -99,3 +101,36 @@ latest installer version = 22
 As you can imagine, this fits very nicely into testing, for example state-machinequickcheck (or similar), using Haskell.
 We can advance such idea by increasing the number of updates in the blockchain and
 by asssigning different versions of the installers to each update.
+
+# Update mechanism with Launcher
+
+A simple communication between the frontend and the blockchain (backend) can be
+described as seen on Figure 7.
+The specifics of how this works are a bit tricky. We use the cardano-launcher also
+known simply as Launcher is something we require so we can have control over the
+(Electron) Daedalus process and to be sure it shuts down correctly. 
+
+The installers are different on different platforms:
+• on Windows we download and use the installer directly
+• on Mac we use the pkg file, which we open using an external program
+• on Linux we use a custom script called the update-runner, which we build using
+Nix
+
+For now, we can abstract over that and say that each platform has it’s own specifics.
+Let’s take a look at some of the key functions we will use:
+
+```haskell
+uniqueKeys ∈ ∀k(k ∈ Ordered).(k 7→ v) → P k
+
+blockchainContents ∈ Blockchain → (Epoch 7→ [Slot])
+
+blockchainEpochs ∈ Blockchain → P Epoch
+blockchainEpochs = uniqueKeys ◦ blockchainContents
+
+fetchUniqueUpdatesFromBlockchain ∈ Blockchain → P InstallerVersion
+```
+
+If we take a look at the typical state transition of such a system, we can easily imagine
+something like this.
+
+![update-sequence](https://github.com/input-output-hk/cardano-shell/blob/master/docs/update-system-old.png)
