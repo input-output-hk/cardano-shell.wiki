@@ -58,6 +58,8 @@ defaultFullConfiguration = FullConfiguration
             }
     }
 ```
+First of all, you can see that `fooF` was marked empty and it should be provided (using a CLI or what have you).
+
 The full configuration would look something like:
 ```
 finalConfiguration :: FullConfiguration
@@ -69,7 +71,6 @@ The `defaultFullConfiguration` is what we have in the `Constants`. If you want t
 Why?
 
 Well, say we do something like this:
-```
 ```
 data FullConfiguration = FullConfiguration
     { version   :: !(Last Int)
