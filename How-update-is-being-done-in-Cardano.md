@@ -53,5 +53,5 @@ the wallet once everything is done.
 On Windows, you cannot perform write on a executable that is running. Because of
 this, we must fully stop the launcher before running the installer and instead of
 launcher executing the installer, we'll be using batch file `Installer.bat`
-which will run the update procedure and re-launch the launcher. The file will be
+which will run the updater `Installer.exe` and re-launch the launcher. The file will be
 created by the launcher.
