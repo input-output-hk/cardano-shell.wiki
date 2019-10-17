@@ -1,10 +1,10 @@
 This document describes how Daedalus is being launched on each of the platforms
 using `cardano-launcher`. 
 
-On darwin and Linux, scripts are used before `cardano-launcher` is being executed.
-the content of the script varies slightly depending on the cluster used. All the
-scripts below will be the ones for connecting to the `mainnet` cluster (Which is
-the one our users are using to connect to the mainnet).
+On darwin and Linux, scripts are used before `cardano-launcher` is being executed
+and the content of the script varies slightly depending on the cluster. All the
+scripts below will be the ones for connecting to the `mainnet` cluster which is
+the one our users are using to connect to the mainnet.
 
 ## Windows
 
