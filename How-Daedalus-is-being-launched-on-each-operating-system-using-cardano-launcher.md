@@ -63,4 +63,4 @@ exec /nix/store/y8pc8ynr74h0hlj1m5jshdpnhg7d3ffs-cardano-daedalus-bridge-3.0.3/b
 ```
 
 Store path is different on every PC so using the script above will not launch
-Daedalus on you machine.
+Daedalus on your machine.
