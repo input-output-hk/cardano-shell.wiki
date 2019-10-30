@@ -171,7 +171,7 @@ the same directory as launcher)
 
 ### Issues
 
-Some issue showed up while testing on Windows
+Some issue showed up while testing on Windows, but they're already fixed.
 
-https://github.com/input-output-hk/cardano-shell/issues/329
-https://github.com/input-output-hk/cardano-shell/issues/332
+- https://github.com/input-output-hk/cardano-shell/issues/329
+- https://github.com/input-output-hk/cardano-shell/issues/332
