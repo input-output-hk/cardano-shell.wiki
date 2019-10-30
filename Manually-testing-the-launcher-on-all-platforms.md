@@ -73,7 +73,7 @@ cp /path/to/installer.pkg ${HOME}/Library/Application Support/Daedalus
 
 ### Issues
 
-The launcher would still delete the installer file even if the user cancels the
+- The launcher would still delete the installer file even if the user cancels the
 installation. I've wrote a small script that would check which exitcode does the
 installer return if the process was cancelled/success and it always return `ExitSuccess`.
 
@@ -86,6 +86,8 @@ testInstaller installerPath = do
   let installProcess = proc "open" [installerPath, "-FW"]
   withCreateProcess installProcess (\ _ _ _ ph -> waitForProcess ph)
 ```
+
+- The launcher would fail silently. It will not exit itself without calling popup/error message. This makes it hard for user to figure out what has gone wrong. 
 
 ## Windows
 
