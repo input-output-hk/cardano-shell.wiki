@@ -48,10 +48,10 @@ you'll have to build the executable on the machine you're testing on.
 2. Build the `cardano-launcher` executable using stack with following command
 
 ```terminal
-stack install --local-bin-path ./ cardano-launcher:cardano-launcher
+stack install --local-bin-path ./bin cardano-launcher:exe:cardano-launcher
 ```
 
-If the build is successful, you should have `cardano-launcher` on your working directory
+If the build is successful, there should be a `bin` directory that contains `cardano-launcher`.
 
 3. Copy the executable over to Daedalus directory 
 
