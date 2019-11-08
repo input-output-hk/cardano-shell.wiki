@@ -17,7 +17,7 @@ testing as well as state-machine testing to ensure that everything works as expe
 
 ## Requirements
 
- On Linux, in order for cardano-launcher to run, it needs environment variable `DAEDALUS_CONFIG` to be set before running. The value should be file path to the directory which contains the configuration files that are needed for Cardano to run.
+ On Linux, in order for `cardano-launcher` to run, it needs environment variable `DAEDALUS_CONFIG` to be set before running. The value should be file path to the directory which contains the configuration files that are needed for Cardano to run. This is set by the script which executes the launcher. For more information, please see [this page](https://github.com/input-output-hk/cardano-shell/wiki/How-Daedalus-is-being-launched-on-each-operating-system-using-cardano-launcher).
 
 ## Basic flow
 
