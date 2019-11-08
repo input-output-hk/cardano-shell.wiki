@@ -107,3 +107,44 @@ launching the daedalus with the argument `--safe-mode --disable-gpu --disable-d3
 When the daedalus exits with the exitcode other than 20, 21, or 22, the launcher
 will perform a clean up process and shut itself down, exiting with the same ExitCode
 that Daedalus threw.
+
+## Error handling
+
+ On all the platforms, any error message that launcher throws will be stored on a
+log file. If user has encountered any issues with daedalus, one can send the file
+to the IOHK help desk to triage it. For more information about logging, please
+see Logging section.
+
+### Windows
+
+ On windows, if the launcher throws an exception, an error message will pop up. 
+This is done by passing an argument `-optl-mwindows` in cabal file.
+
+https://stackoverflow.com/questions/51015178/how-to-get-rid-of-the-black-console-window-for-a-compiled-haskell-gui-application
+
+
+```
+  if os(windows)
+    ghc-options: -optl-mwindows
+```
+
+### MacOS
+
+ On MacOS, the launcher uses `osascript` to emit error message. `osascript`
+is a command which let you display any message as a dialog/notification.
+
+https://scriptingosx.com/2018/08/user-interaction-from-bash-scripts/
+
+
+### Linux
+
+ On Linux, the error message will be emitted on the terminal.
+
+## Logging
+
+ For logging, `cardano-launcher` uses [iohk-monitoring-framework](https://github.com/input-output-hk/iohk-monitoring-framework).
+Log messages will be outputted on both `stdout` and log file. The path to the
+log file is specified by value of `launcherLogsPrefix` from config file. If the
+user has any issues with Daedalus, the Daedalus will send the log file to the IOHK's
+help desk which will triage the issue.
+
