@@ -101,4 +101,5 @@ launching the daedalus with the argument `--safe-mode --disable-gpu --disable-d3
 ### Shutting down the launcher
 
 When the daedalus exits with the exitcode other than 20, 21, or 22, the launcher
-will perform a clean up process and shut itself down.
+will perform a clean up process and shut itself down, exiting with the same ExitCode
+that Daedalus threw.
