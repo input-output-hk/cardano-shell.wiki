@@ -15,6 +15,10 @@ Our aim for the launcher was to extract the code from existing code and try to
 simplify it as much as we can whilst testing many of the code with property-based
 testing as well as state-machine testing to ensure that everything works as expected.
 
+## Requirements
+
+ On Linux, in order for cardano-launcher to run, it needs environment variable `DAEDALUS_CONFIG` to be set before running. The value should be file path to the directory which contains the configuration files that are needed for Cardano to run.
+
 ## Basic flow
 
 The diagram below shows the basic flow of the launcher.
