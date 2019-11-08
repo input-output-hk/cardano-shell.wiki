@@ -1,5 +1,6 @@
 This document briefly explains how the update is being done in Cardano.
-When we say we are perfoming an update, we're actually running the installer file.
+This process was decided on the assumption that it will work as long as the user's
+ computer is not compromised.
 
 ## Daedalus CI creates installer file
 
