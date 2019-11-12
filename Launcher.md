@@ -146,5 +146,14 @@ https://scriptingosx.com/2018/08/user-interaction-from-bash-scripts/
 Log messages will be outputted on both `stdout` and log file. The path to the
 log file is specified by value of `launcherLogsPrefix` from config file. If the
 user has any issues with Daedalus, the Daedalus will send the log file to the IOHK's
-help desk which will triage the issue.
+help desk which will try to triage the issue.
 
+## Testing
+
+ [QuickCheck](http://hackage.haskell.org/package/QuickCheck) is heavily used
+to practice property based testing. Property based testing enables us to test the
+application much more extensively than unit tests. We do both positive and negative
+test to ensure that application fails as expected. 
+ We also use [QuickCheck state machine](http://hackage.haskell.org/package/quickcheck-state-machine)
+to test the restart process. Restart process involves various components being at different
+state and using state machine testing helped us test them quite nicely.
