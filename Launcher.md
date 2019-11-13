@@ -158,8 +158,8 @@ If the argument was not provided, the launcher will instead lookup configuration
 total of 9 yaml files, each of them with different values.
 In order for us to manage them, we use sets of [dhall](https://dhall-lang.org/) files
 which can be used to generate configuration files corresponding to each cluster and platform.
- The [Daedalus](https://github.com/input-output-hk/daedalus) CI uses these dhall
-files to produce the yaml files as artifacts.
+ Currently, the these dhall files lives in [Daedalus](https://github.com/input-output-hk/daedalus)
+ repository. The CI will use these dhall files to produce the yaml files as artifacts.
 
 ## Logging
 
