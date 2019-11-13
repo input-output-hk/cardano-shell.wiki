@@ -140,6 +140,27 @@ https://scriptingosx.com/2018/08/user-interaction-from-bash-scripts/
 
  On Linux, the error message will be emitted on the terminal.
 
+## Configuration
+
+Cardano launcher uses command line argument (CLI) and configuration file to configure
+it's operation.
+
+### CLI
+
+In CLI, you can pass file path to the configuration file via argument `--config` or `-c`.
+If the argument was not provided, the launcher will instead lookup configuration file
+`launcher-config.yaml` that is located within the same directory as launcher.
+
+### Configuration file
+
+ The launcher uses a `yaml` file as a configuration file.
+ We have 3 clusters (mainnet, stating, testnet) with 3 platforms meaning we have
+total of 9 yaml files, each of them with different values.
+In order for us to manage them, we use sets of [dhall](https://dhall-lang.org/) files
+which can be used to generate configuration files corresponding to each cluster and platform.
+ The [Daedalus](https://github.com/input-output-hk/daedalus) CI uses these dhall
+files to produce the yaml files as artifacts.
+
 ## Logging
 
  For logging, `cardano-launcher` uses [iohk-monitoring-framework](https://github.com/input-output-hk/iohk-monitoring-framework).
