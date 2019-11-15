@@ -23,7 +23,7 @@ testing as well as state-machine testing to ensure that everything works as expe
 
 The diagram below shows the basic flow of the launcher.
 
-<img src="https://user-images.githubusercontent.com/15665039/66285597-6ed56600-e908-11e9-8170-c82b8e73f6ae.jpg" width="700">
+<img src="https://user-images.githubusercontent.com/15665039/68928484-86d4bb00-07cd-11ea-9973-dae228539d2f.png" width="700">
 
 ### Setup env vars
 
