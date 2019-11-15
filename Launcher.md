@@ -62,6 +62,12 @@ This is needed for launcher to understand:
 After parsing the config file, the launcher will set the working directory to the path
 that is specified by the config file's value `workingDir`.
 
+### Apply an exclusive lock on an lock file
+
+To prevent multiple instances of cardano-launcher from running, the launcher will
+apply an exclusive lock on a `daedalus_lockfile` which is located within
+state path.
+
 ### Generate TLS certificate
 
 Every time the launcher is being launched, it will create a TLS certificate that
