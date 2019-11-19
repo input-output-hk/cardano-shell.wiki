@@ -1,13 +1,13 @@
 ## Issues with launcher in _Cardano SL_
 [Existing launcher](https://github.com/input-output-hk/cardano-sl/tree/develop/tools/src/launcher)
-has number of issues:
+has a number of issues:
 
 - It depends on the modules from `cardano-sl` which is a huge burden when it
 comes building, maintaining, etc.
 - It can be run on multiple scenarios (server, client, frontend only). As of
 right now, frontend scenario is the only one being used. This means that many of
 the code used in the launcher is dead code.
-- It's codes are way too complicated for what it is doing.
+- Its codes are way too complicated for what it is doing.
 - Most of the code has no test associated with it. This means the only way we can
 assure that everything works as expected was for QA to test the launcher.
 
@@ -39,7 +39,7 @@ Following environment variables are being set.
 
 ### Acquire path to config file via CLI
 
-Launcher will then read the config-file `launcher-config.yaml` and parse them.
+The launcher will then read the config-file `launcher-config.yaml` and parse them.
 The file path to the launcher can be specified by the command line argument with
 argument `-c`. If the path was not specified, the launcher will try to read
 `launcher-config.yaml` that is placed in the same directory as the launcher.
@@ -47,7 +47,7 @@ argument `-c`. If the path was not specified, the launcher will try to read
 #### Env var substitution
 
 Some of the value in the config file has a placeholder wrapped with brackets
-(e.g. `${FOO}`). This needs to be replaced with the env var defined with same name.
+(e.g. `${FOO}`). This needs to be replaced with the env var defined with the same name.
 For example, if there's placeholder `${FOO}` then the launcher needs to lookup env
 var `FOO` and replace `${FOO}` with that value.
 
@@ -62,7 +62,7 @@ This is needed for launcher to understand:
 After parsing the config file, the launcher will set the working directory to the path
 that is specified by the config file's value `workingDir`.
 
-### Apply an exclusive lock on an lock file
+### Apply an exclusive lock on a lock file
 
 To prevent multiple instances of cardano-launcher from running, the launcher will
 apply an exclusive lock on a `daedalus_lockfile` which is located within
@@ -103,23 +103,23 @@ indicate launcher that Daedalus is asking for some action.
 
 #### Restart in GPU-safe mode
 
-In rare occasions, Daedalus shows blank screen to the user. This is due to some
+On rare occasions, Daedalus shows a blank screen to the user. This is due to some
 bug in the electron library that Daedalus is using. As a workaround, we provide
 GPU-safe mode to the user which will make Daedalus avoid using GPUs. This is done by
-launching the daedalus with the argument `--safe-mode --disable-gpu --disable-d3d11`.
+launching the Daedalus with the argument `--safe-mode --disable-gpu --disable-d3d11`.
 
 ### Shutting down the launcher
 
-When the daedalus exits with the exitcode other than 20, 21, or 22, the launcher
-will perform a clean up process and shut itself down, exiting with the same ExitCode
+When the Daedalus exits with the exitcode other than 20, 21, or 22, the launcher
+will perform a cleanup process and shut itself down, exiting with the same ExitCode
 that Daedalus threw.
 
 ## Error handling
 
  On all the platforms, any error message that launcher throws will be stored on a
-log file. If user has encountered any issues with daedalus, one can send the file
+log file. If a user has encountered any issues with Daedalus, one can send the file
 to the IOHK help desk to triage it. For more information about logging, please
-see Logging section.
+see the Logging section.
 
 ### Windows
 
@@ -137,7 +137,7 @@ https://stackoverflow.com/questions/51015178/how-to-get-rid-of-the-black-console
 ### MacOS
 
  On MacOS, the launcher uses `osascript` to emit error message. `osascript`
-is a command which let you display any message as a dialog/notification.
+is a command which lets you display any message as a dialog/notification.
 
 https://scriptingosx.com/2018/08/user-interaction-from-bash-scripts/
 
@@ -148,12 +148,12 @@ https://scriptingosx.com/2018/08/user-interaction-from-bash-scripts/
 
 ## Configuration
 
-Cardano launcher uses command line argument (CLI) and configuration file to configure
+Cardano launcher uses command-line argument (CLI) and configuration file to configure
 it's operation.
 
 ### CLI
 
-In CLI, you can pass file path to the configuration file via argument `--config` or `-c`.
+In CLI, you can pass the file path to the configuration file via argument `--config` or `-c`.
 If the argument was not provided, the launcher will instead lookup configuration file
 `launcher-config.yaml` that is located within the same directory as launcher.
 
@@ -164,23 +164,23 @@ If the argument was not provided, the launcher will instead lookup configuration
 total of 9 yaml files, each of them with different values.
 In order for us to manage them, we use sets of [dhall](https://dhall-lang.org/) files
 which can be used to generate configuration files corresponding to each cluster and platform.
- Currently, the these dhall files lives in [Daedalus](https://github.com/input-output-hk/daedalus)
+ Currently, these dhall files live in [Daedalus](https://github.com/input-output-hk/daedalus)
  repository. The CI will use these dhall files to produce the yaml files as artifacts.
 
 ## Logging
 
  For logging, `cardano-launcher` uses [iohk-monitoring-framework](https://github.com/input-output-hk/iohk-monitoring-framework).
 Log messages will be outputted on both `stdout` and log file. The path to the
-log file is specified by value of `launcherLogsPrefix` from config file. If the
+log file is specified by the value of `launcherLogsPrefix` from the config file. If the
 user has any issues with Daedalus, the Daedalus will send the log file to the IOHK's
 help desk which will try to triage the issue.
 
 ## Testing
 
  [QuickCheck](http://hackage.haskell.org/package/QuickCheck) is heavily used
-to practice property based testing. Property based testing enables us to test the
+to practice property-based testing. Property-based testing enables us to test the
 application much more extensively than unit tests. We do both positive and negative
-test to ensure that application fails as expected. 
+test to ensure that the application fails as expected. 
  We also use [QuickCheck state machine](http://hackage.haskell.org/package/quickcheck-state-machine)
 to test the restart process. Restart process involves various components being at different
 state and using state machine testing helped us test them quite nicely.
