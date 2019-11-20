@@ -3,7 +3,7 @@
 has a number of issues:
 
 - It depends on the modules from `cardano-sl` which is a huge burden when it
-comes building, maintaining, etc.
+comes to building, maintaining, etc.
 - It can be run on multiple scenarios (server, client, frontend only). As of
 right now, frontend scenario is the only one being used. This means that many of
 the code used in the launcher is dead code.
@@ -33,9 +33,9 @@ Following environment variables are being set.
 |---	|---	|---	|---	|
 | `DAEDALUS_INSTALL_DIRECTORY`  	|  Path to directory in which launcher executable is placed within 	| To specify the path to tls configuration file, x509 tools, and wallet/node executable for the launcher  	| All platforms  	|
 | `LAUNCHER_CONFIG`  	|  Path to launcher-config.yaml 	|   To let Daedalus know the path to `launcher.yaml` file	| All platforms  	|
-| `LC_ALL` | en_GB.UTF-8 | To prevent the program from crashing when non-ascii character was printed on stdout https://gitlab.haskell.org/ghc/ghc/issues/15118 | All platforms |
-| `LANG` | en_GB.UTF-8 | To prevent the program from crashing when non-ascii character was printed on stdout https://gitlab.haskell.org/ghc/ghc/issues/15118 | All platforms |
-| `XDG_DATA_HOME`  	|  Path to special directories for storing user-specific application data, configuration, and cache files 	| To specify the path to working directory, updater script, tls certs, and state directory for the launcher  	|  All platforms	|
+| `LC_ALL` | en_GB.UTF-8 | To prevent the program from crashing when non-ASCII character was printed on stdout https://gitlab.haskell.org/ghc/ghc/issues/15118 | All platforms |
+| `LANG` | en_GB.UTF-8 | To prevent the program from crashing when non-ASCII character was printed on stdout https://gitlab.haskell.org/ghc/ghc/issues/15118 | All platforms |
+| `XDG_DATA_HOME`  	|  Path to special directories for storing user-specific application data, configuration, and cache files 	| To specify the path to the working directory, updater script, tls certs, and state directory for the launcher  	|  All platforms	|
 
 ### Acquire path to config file via CLI
 
@@ -136,7 +136,7 @@ https://stackoverflow.com/questions/51015178/how-to-get-rid-of-the-black-console
 
 ### MacOS
 
- On MacOS, the launcher uses `osascript` to emit error message. `osascript`
+ On macOS, the launcher uses `osascript` to emit error message. `osascript`
 is a command which lets you display any message as a dialog/notification.
 
 https://scriptingosx.com/2018/08/user-interaction-from-bash-scripts/
