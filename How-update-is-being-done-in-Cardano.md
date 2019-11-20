@@ -4,7 +4,7 @@ This process was decided on the assumption that it will work as long as the user
 
 ## Daedalus CI creates installer file
 
-The installers are being built by CI for daedalus.
+The installers are being built by CI for Daedalus.
 They are available under the sections for:
 
 - Darwin
@@ -19,7 +19,7 @@ There will be artifacts, that contain the installers for each cluster
 When the update is ready, the DevOps will upload the installer file and use
 Cardano blockchain to propose an update. This is done by accessing the core
 nodes and using [auxx](https://github.com/input-output-hk/cardano-sl/blob/develop/docs/auxx.md)
-to submit special message on a blockchain. The effect will take in 12 hours.
+to submit special messages on a blockchain. The effect will take in 12 hours.
 
 ## Node signals Daedalus that the update is available
 
@@ -51,7 +51,7 @@ the wallet once everything is done.
 
 ### Windows
 
-On Windows, you cannot perform write on a executable that is running. Because of
+On Windows, you cannot perform write on an executable that is running. Because of
 this, we must fully stop the launcher before running the installer and instead of
 launcher executing the installer, we'll be using batch file `Installer.bat`
 which will run the updater `Installer.exe` and re-launch the launcher. The file will be
